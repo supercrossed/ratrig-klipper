@@ -335,7 +335,7 @@
             "tmc5160 stepper_z2",
             "temperature_sensor Turtle_1"
           ],
-          "timestamp": "2026-11-29T01:10:22Z"
+          "timestamp": "2026-11-29T15:47:25Z"
         },
         "optional": []
       },
@@ -377,27 +377,35 @@
               "id": "main",
               "widgets": [
                 {
-                  "col": 0,
+                  "col": -1,
                   "colspan": 3,
-                  "enabled": true,
+                  "enabled": false,
                   "id": "printer_image",
-                  "row": 0,
+                  "row": -1,
                   "rowspan": 3
                 },
                 {
                   "col": 0,
-                  "colspan": 3,
+                  "colspan": 4,
+                  "config": {
+                    "layout_style": "detailed",
+                    "show_job_queue": true,
+                    "show_print_files": true,
+                    "show_recent_prints": true,
+                    "show_reprint_last": true,
+                    "show_title": true
+                  },
                   "enabled": true,
                   "id": "print_status",
-                  "row": 3,
+                  "row": 0,
                   "rowspan": 2
                 },
                 {
-                  "col": 3,
+                  "col": -1,
                   "colspan": 5,
-                  "enabled": true,
+                  "enabled": false,
                   "id": "tips",
-                  "row": 0,
+                  "row": -1,
                   "rowspan": 2
                 },
                 {
@@ -409,11 +417,11 @@
                   "rowspan": 1
                 },
                 {
-                  "col": -1,
+                  "col": 1,
                   "colspan": 1,
-                  "enabled": false,
+                  "enabled": true,
                   "id": "network",
-                  "row": -1,
+                  "row": 4,
                   "rowspan": 1
                 },
                 {
@@ -433,7 +441,7 @@
                   "rowspan": 1
                 },
                 {
-                  "col": 3,
+                  "col": 0,
                   "colspan": 1,
                   "enabled": true,
                   "id": "led",
@@ -465,19 +473,19 @@
                   "rowspan": 1
                 },
                 {
-                  "col": -1,
+                  "col": 2,
                   "colspan": 1,
-                  "enabled": false,
+                  "enabled": true,
                   "id": "temp_stack",
-                  "row": -1,
+                  "row": 4,
                   "rowspan": 1
                 },
                 {
-                  "col": 4,
-                  "colspan": 1,
-                  "enabled": true,
+                  "col": -1,
+                  "colspan": 2,
+                  "enabled": false,
                   "id": "filament",
-                  "row": 4,
+                  "row": -1,
                   "rowspan": 1
                 },
                 {
@@ -545,12 +553,12 @@
                   "rowspan": 1
                 },
                 {
-                  "col": -1,
-                  "colspan": 2,
-                  "enabled": false,
+                  "col": 5,
+                  "colspan": 3,
+                  "enabled": true,
                   "id": "clock",
-                  "row": -1,
-                  "rowspan": 1
+                  "row": 1,
+                  "rowspan": 2
                 },
                 {
                   "col": -1,
@@ -570,18 +578,18 @@
                 },
                 {
                   "col": -1,
-                  "colspan": 2,
+                  "colspan": 3,
                   "enabled": false,
                   "id": "print_stats",
                   "row": -1,
                   "rowspan": 2
                 },
                 {
-                  "col": -1,
+                  "col": 3,
                   "colspan": 1,
-                  "enabled": false,
+                  "enabled": true,
                   "id": "gcode_console",
-                  "row": -1,
+                  "row": 4,
                   "rowspan": 1
                 },
                 {
@@ -658,7 +666,7 @@
                 },
                 {
                   "col": -1,
-                  "colspan": 1,
+                  "colspan": 2,
                   "enabled": false,
                   "id": "nozzle_temps",
                   "row": -1,
@@ -673,11 +681,11 @@
                   "rowspan": 2
                 },
                 {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
+                  "col": 5,
+                  "colspan": 3,
+                  "enabled": true,
                   "id": "active_spool",
-                  "row": -1,
+                  "row": 0,
                   "rowspan": 1
                 },
                 {
@@ -695,6 +703,38 @@
                   "id": "motion",
                   "row": -1,
                   "rowspan": 1
+                },
+                {
+                  "col": -1,
+                  "colspan": 1,
+                  "enabled": false,
+                  "id": "chamber_temperature",
+                  "row": -1,
+                  "rowspan": 1
+                },
+                {
+                  "col": -1,
+                  "colspan": 1,
+                  "enabled": false,
+                  "id": "bypass",
+                  "row": -1,
+                  "rowspan": 1
+                },
+                {
+                  "col": -1,
+                  "colspan": 2,
+                  "enabled": false,
+                  "id": "control_buttons",
+                  "row": -1,
+                  "rowspan": 1
+                },
+                {
+                  "col": 0,
+                  "colspan": 4,
+                  "enabled": true,
+                  "id": "temp_graph:1",
+                  "row": 2,
+                  "rowspan": 2
                 }
               ]
             }
@@ -718,7 +758,7 @@
   "thermal": {
     "rates": {
       "extruder": {
-        "heat_rate": 0.5639172792434692
+        "heat_rate": 0.6137287616729736
       },
       "heater_bed": {
         "heat_rate": 5.143894672393799
