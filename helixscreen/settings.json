@@ -335,7 +335,7 @@
             "tmc5160 stepper_z2",
             "temperature_sensor Turtle_1"
           ],
-          "timestamp": "2026-11-30T23:27:50Z"
+          "timestamp": "2026-12-01T00:44:31Z"
         },
         "optional": []
       },
@@ -758,10 +758,10 @@
   "thermal": {
     "rates": {
       "extruder": {
-        "heat_rate": 0.670236349105835
+        "heat_rate": 0.5556312203407288
       },
       "heater_bed": {
-        "heat_rate": 5.11460018157959
+        "heat_rate": 4.797475337982178
       }
     }
   },
