@@ -53,6 +53,11 @@
     "entries": [
       {
         "phases": {},
+        "timestamp": 1773508212,
+        "total": 125
+      },
+      {
+        "phases": {},
         "timestamp": 1775592854,
         "total": 120
       },
@@ -70,21 +75,6 @@
         "phases": {},
         "timestamp": 1775592854,
         "total": 120
-      },
-      {
-        "phases": {
-          "7": 142,
-          "8": 51
-        },
-        "temp_bucket": 1,
-        "timestamp": 1795562123,
-        "total": 1058,
-        "window": 1
-      },
-      {
-        "phases": {},
-        "timestamp": 1773355997,
-        "total": 125
       },
       {
         "phases": {},
@@ -134,6 +124,16 @@
         "temp_bucket": 2,
         "timestamp": 1795826544,
         "total": 899,
+        "window": 1
+      },
+      {
+        "phases": {
+          "7": 150,
+          "8": 51
+        },
+        "temp_bucket": 2,
+        "timestamp": 1796268340,
+        "total": 959,
         "window": 1
       }
     ]
@@ -758,10 +758,10 @@
   "thermal": {
     "rates": {
       "extruder": {
-        "heat_rate": 0.7770169973373413
+        "heat_rate": 1.1646379232406616
       },
       "heater_bed": {
-        "heat_rate": 4.706790447235107
+        "heat_rate": 6.273574352264404
       }
     }
   },
