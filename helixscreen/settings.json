@@ -3,7 +3,7 @@
   "appearance": {
     "show_widget_labels": true
   },
-  "config_version": 23,
+  "config_version": 36,
   "dark_mode": false,
   "display": {
     "bed_mesh_render_mode": 0,
@@ -11,9 +11,15 @@
     "dim_sec": 300,
     "drm_device": "",
     "gcode_render_mode": 1,
+    "glass_probe": {
+      "board": "egl/4c/100bm/1024x600/32bpp",
+      "frame_ms": 3.9875,
+      "passed": true,
+      "version": "1.1.2 (c778a89)"
+    },
     "gpu_3d_blocked": false,
     "gpu_blur_blocked": false,
-    "screensaver_type": 0,
+    "screensaver_type": "off",
     "sleep_sec": 0,
     "theme": "solarized",
     "time_format": 1
@@ -68,8 +74,8 @@
       },
       {
         "phases": {
-          "7": 129,
-          "8": 52
+          "BED_MESH": 129,
+          "CLEANING": 52
         },
         "temp_bucket": 2,
         "timestamp": 1795826544,
@@ -78,8 +84,8 @@
       },
       {
         "phases": {
-          "7": 150,
-          "8": 51
+          "BED_MESH": 150,
+          "CLEANING": 51
         },
         "temp_bucket": 2,
         "timestamp": 1796268340,
@@ -133,8 +139,8 @@
       },
       {
         "phases": {
-          "7": 155,
-          "8": 51
+          "BED_MESH": 155,
+          "CLEANING": 51
         },
         "temp_bucket": 1,
         "timestamp": 1796439600,
@@ -145,6 +151,9 @@
   },
   "printers": {
     "default": {
+      "bed_occupancy": {
+        "last_occupied": "{\"filename\":\"tree_PLA_2h27m.gcode\",\"job_id\":\"00009E\",\"object_height\":168.75,\"start_time\":1796776552.8928797}"
+      },
       "default_macros": {
         "cooldown": "SET_HEATER_TEMPERATURE HEATER=extruder TARGET=0\nSET_HEATER_TEMPERATURE HEATER=heater_bed TARGET=0",
         "load_filament": {
@@ -172,21 +181,7 @@
         "part": "fan"
       },
       "filament": {
-        "external_spool": {
-          "assigned": true,
-          "bed_temp": 65,
-          "brand": "",
-          "catalog_id": "",
-          "color_rgb": 0,
-          "material": "PLA",
-          "nozzle_temp_max": 0,
-          "nozzle_temp_min": 0,
-          "product_name": "",
-          "remaining_weight_g": 697.1508178710938,
-          "spool_name": "PLA - Black PLA",
-          "spoolman_id": 18,
-          "total_weight_g": 1000.0
-        }
+        "legacy_tool_import_done": true
       },
       "filament_sensors": {
         "master_enabled": true,
@@ -340,7 +335,7 @@
             "tmc5160 stepper_z2",
             "temperature_sensor Turtle_1"
           ],
-          "timestamp": "2026-12-08T22:55:44Z"
+          "timestamp": "2026-12-09T12:26:01Z"
         },
         "optional": []
       },
@@ -349,6 +344,11 @@
         "hotend": "extruder"
       },
       "leds": {
+        "auto_state": {
+          "strips": [
+            "neopixel nebula_neopixel"
+          ]
+        },
         "color_presets": [
           "#FFFFFF",
           "#FFD700",
@@ -362,6 +362,7 @@
         "last_brightness": 100,
         "last_color": "#FFFFFF",
         "led_on_at_start": false,
+        "light_button_pending": null,
         "macro_devices": [],
         "selected": [],
         "selected_strips": [
@@ -370,11 +371,32 @@
         "startup_brightness": 80,
         "strip": "neopixel nebula_neopixel"
       },
+      "maintenance": {
+        "meters": {
+          "filter": {
+            "interval_h": 200,
+            "notified": false,
+            "used_h": 0.0
+          },
+          "nozzle": {
+            "interval_h": 500,
+            "notified": false,
+            "used_h": 0.0
+          },
+          "rails": {
+            "interval_h": 300,
+            "notified": false,
+            "used_h": 0.0
+          }
+        },
+        "total_h": 0.0
+      },
       "moonraker_api_key": false,
       "moonraker_host": "127.0.0.1",
       "moonraker_port": 7125,
       "panel_widgets": {
         "home": {
+          "grid": "16x10",
           "main_page_index": 0,
           "next_page_id": 1,
           "pages": [
@@ -382,16 +404,8 @@
               "id": "main",
               "widgets": [
                 {
-                  "col": -1,
-                  "colspan": 3,
-                  "enabled": false,
-                  "id": "printer_image",
-                  "row": -1,
-                  "rowspan": 3
-                },
-                {
                   "col": 0,
-                  "colspan": 4,
+                  "colspan": 8,
                   "config": {
                     "layout_style": "detailed",
                     "show_job_queue": true,
@@ -403,343 +417,146 @@
                   "enabled": true,
                   "id": "print_status",
                   "row": 0,
-                  "rowspan": 2
-                },
-                {
-                  "col": -1,
-                  "colspan": 5,
-                  "enabled": false,
-                  "id": "tips",
-                  "row": -1,
-                  "rowspan": 2
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "shutdown",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": 1,
-                  "colspan": 1,
-                  "enabled": true,
-                  "id": "network",
-                  "row": 4,
-                  "rowspan": 1
-                },
-                {
-                  "col": 6,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "firmware_restart",
-                  "row": 3,
-                  "rowspan": 1
-                },
-                {
-                  "col": 7,
-                  "colspan": 1,
-                  "enabled": true,
-                  "id": "ams",
-                  "row": 3,
-                  "rowspan": 1
-                },
-                {
-                  "col": 0,
-                  "colspan": 1,
-                  "enabled": true,
-                  "id": "led",
-                  "row": 4,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "led_controls",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": 5,
-                  "colspan": 1,
-                  "enabled": true,
-                  "id": "fan_stack",
-                  "row": 4,
-                  "rowspan": 1
-                },
-                {
-                  "col": 6,
-                  "colspan": 1,
-                  "enabled": true,
-                  "id": "temperature",
-                  "row": 4,
-                  "rowspan": 1
+                  "rowspan": 4
                 },
                 {
                   "col": 2,
-                  "colspan": 1,
-                  "enabled": true,
-                  "id": "temp_stack",
-                  "row": 4,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
                   "colspan": 2,
-                  "enabled": false,
-                  "id": "filament",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "humidity",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "width_sensor",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "thermistor",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "favorite_macro:1",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "favorite_macro:2",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "favorite_macro:3",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "favorite_macro:4",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "favorite_macro:5",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": 5,
-                  "colspan": 3,
                   "enabled": true,
-                  "id": "clock",
-                  "row": 1,
+                  "id": "network",
+                  "row": 8,
                   "rowspan": 2
                 },
                 {
-                  "col": -1,
+                  "col": 12,
                   "colspan": 2,
                   "enabled": false,
-                  "id": "job_queue",
-                  "row": -1,
+                  "id": "firmware_restart",
+                  "row": 6,
                   "rowspan": 2
                 },
                 {
-                  "col": 5,
-                  "colspan": 1,
+                  "col": 14,
+                  "colspan": 2,
                   "enabled": true,
-                  "id": "clog_detection",
-                  "row": 3,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 3,
-                  "enabled": false,
-                  "id": "print_stats",
-                  "row": -1,
+                  "id": "ams",
+                  "row": 6,
                   "rowspan": 2
-                },
-                {
-                  "col": 3,
-                  "colspan": 1,
-                  "enabled": true,
-                  "id": "gcode_console",
-                  "row": 4,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 2,
-                  "enabled": false,
-                  "id": "camera",
-                  "row": -1,
-                  "rowspan": 2
-                },
-                {
-                  "col": 7,
-                  "colspan": 1,
-                  "enabled": true,
-                  "id": "notifications",
-                  "row": 4,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "bed_temperature",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 3,
-                  "enabled": false,
-                  "id": "preheat",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "lock",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "macros",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "power_device",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "tool_switcher",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "fan",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 2,
-                  "enabled": false,
-                  "id": "nozzle_temps",
-                  "row": -1,
-                  "rowspan": 2
-                },
-                {
-                  "col": -1,
-                  "colspan": 2,
-                  "enabled": false,
-                  "id": "temp_graph",
-                  "row": -1,
-                  "rowspan": 2
-                },
-                {
-                  "col": 5,
-                  "colspan": 3,
-                  "enabled": true,
-                  "id": "active_spool",
-                  "row": 0,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "favorite_macro",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "motion",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "chamber_temperature",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 1,
-                  "enabled": false,
-                  "id": "bypass",
-                  "row": -1,
-                  "rowspan": 1
-                },
-                {
-                  "col": -1,
-                  "colspan": 2,
-                  "enabled": false,
-                  "id": "control_buttons",
-                  "row": -1,
-                  "rowspan": 1
                 },
                 {
                   "col": 0,
-                  "colspan": 4,
+                  "colspan": 2,
+                  "config": {
+                    "led": "neopixel nebula_neopixel"
+                  },
+                  "enabled": true,
+                  "id": "led",
+                  "row": 8,
+                  "rowspan": 2
+                },
+                {
+                  "col": 10,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "fan_stack",
+                  "row": 8,
+                  "rowspan": 2
+                },
+                {
+                  "col": 12,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "temperature",
+                  "row": 8,
+                  "rowspan": 2
+                },
+                {
+                  "col": 4,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "temp_stack",
+                  "row": 8,
+                  "rowspan": 2
+                },
+                {
+                  "col": 10,
+                  "colspan": 6,
+                  "enabled": true,
+                  "id": "clock",
+                  "row": 2,
+                  "rowspan": 4
+                },
+                {
+                  "col": 10,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "clog_detection",
+                  "row": 6,
+                  "rowspan": 2
+                },
+                {
+                  "col": 6,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "gcode_console",
+                  "row": 8,
+                  "rowspan": 2
+                },
+                {
+                  "col": 14,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "notifications",
+                  "row": 8,
+                  "rowspan": 2
+                },
+                {
+                  "col": 10,
+                  "colspan": 6,
+                  "enabled": true,
+                  "id": "active_spool",
+                  "row": 0,
+                  "rowspan": 2
+                },
+                {
+                  "col": 0,
+                  "colspan": 8,
                   "enabled": true,
                   "id": "temp_graph:1",
-                  "row": 2,
+                  "row": 4,
+                  "rowspan": 4
+                },
+                {
+                  "col": 8,
+                  "colspan": 4,
+                  "enabled": true,
+                  "id": "printer_image",
+                  "row": 6,
+                  "rowspan": 4
+                },
+                {
+                  "col": 13,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "bed_temperature",
+                  "row": 6,
                   "rowspan": 2
+                },
+                {
+                  "col": 12,
+                  "colspan": 2,
+                  "enabled": true,
+                  "id": "filament",
+                  "row": 6,
+                  "rowspan": 2
+                },
+                {
+                  "col": -1,
+                  "colspan": 8,
+                  "enabled": true,
+                  "id": "tips",
+                  "row": -1,
+                  "rowspan": 4
                 }
               ]
             }
@@ -763,24 +580,18 @@
   "thermal": {
     "rates": {
       "extruder": {
-        "heat_rate": 0.636570394039154
+        "heat_rate": 0.689214825630188
       },
       "heater_bed": {
-        "heat_rate": 5.13520622253418
+        "heat_rate": 5.603944778442383
       }
     }
   },
   "tour": {
     "completed": true,
-    "last_seen_version": 1
+    "last_seen_version": 2
   },
-  "ui": {
-    "cached_grid": {
-      "home": {
-        "rows": 5
-      }
-    }
-  },
+  "ui": {},
   "update": {
     "dismissed_version": "1.0.9"
   },
