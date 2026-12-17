@@ -10,6 +10,11 @@
     "dim_brightness": 30,
     "dim_sec": 300,
     "drm_device": "",
+    "gcode_3d_rate": {
+      "board": "unknown/4c/100bm/1024x600/32bpp",
+      "rate": 282.6969299316406,
+      "version": "1.1.2 (c778a89)"
+    },
     "gcode_render_mode": 1,
     "glass_probe": {
       "board": "egl/4c/100bm/1024x600/32bpp",
@@ -57,11 +62,6 @@
   },
   "print_start_history": {
     "entries": [
-      {
-        "phases": {},
-        "timestamp": 1775592854,
-        "total": 120
-      },
       {
         "phases": {
           "BED_MESH": 129,
@@ -163,13 +163,26 @@
         "timestamp": 1797113405,
         "total": 1154,
         "window": 1
+      },
+      {
+        "heating": 338,
+        "phases": {
+          "BED_MESH": 113,
+          "CLEANING": 38,
+          "HOMING": 90,
+          "Z_TILT": 17
+        },
+        "temp_bucket": 1,
+        "timestamp": 1797472609,
+        "total": 1205,
+        "window": 1
       }
     ]
   },
   "printers": {
     "default": {
       "bed_occupancy": {
-        "last_occupied": "{\"filename\":\"Egg Holder - stl_PLA_1h36m.gcode\",\"job_id\":\"0000A0\",\"object_height\":152.5,\"start_time\":1797112251.477918}",
+        "last_occupied": "{\"filename\":\"Stackable_Bin_PLA_6h0m.gcode\",\"job_id\":\"0000A1\",\"object_height\":53.25,\"start_time\":1797471403.8661547}",
         "outlines": "{\"filename\":\"Egg Holder - stl_PLA_1h36m.gcode\",\"objects\":[[[197.4,104.5],[197.4,183.0],[295.0,183.0],[295.0,104.5]]]}"
       },
       "default_macros": {
@@ -353,7 +366,7 @@
             "tmc5160 stepper_z2",
             "temperature_sensor Turtle_1"
           ],
-          "timestamp": "2026-12-15T23:21:29Z"
+          "timestamp": "2026-12-17T02:19:30Z"
         },
         "optional": []
       },
@@ -394,20 +407,20 @@
           "filter": {
             "interval_h": 200,
             "notified": false,
-            "used_h": 4.225000000000566
+            "used_h": 4.26027777777835
           },
           "nozzle": {
             "interval_h": 500,
             "notified": false,
-            "used_h": 4.225000000000566
+            "used_h": 4.26027777777835
           },
           "rails": {
             "interval_h": 300,
             "notified": false,
-            "used_h": 4.225000000000566
+            "used_h": 4.26027777777835
           }
         },
-        "total_h": 4.225000000000566
+        "total_h": 4.26027777777835
       },
       "moonraker_api_key": false,
       "moonraker_host": "127.0.0.1",
@@ -598,10 +611,10 @@
   "thermal": {
     "rates": {
       "extruder": {
-        "heat_rate": 0.6778948903083801
+        "heat_rate": 0.7412515878677368
       },
       "heater_bed": {
-        "heat_rate": 5.550930023193359
+        "heat_rate": 5.1639580726623535
       }
     }
   },
